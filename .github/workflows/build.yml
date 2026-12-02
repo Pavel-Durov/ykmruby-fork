@@ -51,8 +51,10 @@ jobs:
             abi_only: "1"
             timeout: 25
           # AArch64 LP64 with signed plain `char`.
-          - {os: macos-26, cc: clang, cxx: clang++}
-          - {os: macos-15, cc: clang, cxx: clang++}
+          # YKFIXME: GitHub is sometimes short of macOS arm64 runners and
+          # cancels these jobs unstarted, which fails the run.
+          # - {os: macos-26, cc: clang, cxx: clang++}
+          # - {os: macos-15, cc: clang, cxx: clang++}
           # x86-64 LLP64 with signed plain `char`.
           # The mingw compiler is what costs here: the suites finish in under
           # a minute together while the seven builds take ten of the job's
@@ -172,13 +174,13 @@ jobs:
         id: cache-cosmocc
         with:
           path: ~/cosmo
-          key: cosmocc-${{ runner.os }}-20260104
+          key: cosmocc-${{ runner.os }}-4.0.2
       - name: Install cosmocc
         if: steps.cache-cosmocc.outputs.cache-hit != 'true'
         run: |
           mkdir -p ~/cosmo && cd ~/cosmo
-          wget https://cosmo.zip/pub/cosmocc/cosmocc.zip
-          unzip cosmocc.zip
+          wget https://github.com/jart/cosmopolitan/releases/download/4.0.2/cosmocc-4.0.2.zip
+          unzip cosmocc-4.0.2.zip
       - name: Defines
         run: |
           COSMO_ROOT=~/cosmo rake defines MRUBY_CONFIG=cosmopolitan
