@@ -49,8 +49,10 @@ jobs:
             abi_only: "1"
             timeout: 25
           # AArch64 LP64 with signed plain `char`.
-          - {os: macos-26, cc: clang, cxx: clang++}
-          - {os: macos-15, cc: clang, cxx: clang++}
+          # TODO: re-enable.  GitHub cancels these unstarted for want of a macOS
+          # arm64 runner, which fails the run.
+          # - {os: macos-26, cc: clang, cxx: clang++}
+          # - {os: macos-15, cc: clang, cxx: clang++}
           # x86-64 LLP64 with signed plain `char`.
           # The mingw compiler is what costs here: the suites finish in under
           # a minute together while the seven builds take ten of the job's
