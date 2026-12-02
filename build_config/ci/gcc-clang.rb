@@ -34,7 +34,7 @@ MRuby::Build.new('full-debug') do |conf|
 
   # include all core GEMs
   conf.gembox 'full-core'
-  conf.cc.defines += %w(MRB_GC_STRESS MRB_USE_DEBUG_HOOK MRB_USE_REFINEMENTS)
+  conf.cc.defines += %w(MRB_GC_STRESS MRB_USE_DEBUG_HOOK MRB_USE_REFINEMENTS MRB_USE_TASK_TRACE)
 
   conf.enable_test
 end
@@ -84,6 +84,8 @@ MRuby::Build.new('byte-string') do |conf|
   # above already covers.
   conf.gembox 'full-core'
   conf.gems.delete 'mruby-encoding'
+  # depends on mruby-encoding, and would bring it back
+  conf.gems.delete 'mruby-encoding-transcode'
 
   conf.enable_test
 end
