@@ -174,13 +174,13 @@ jobs:
         id: cache-cosmocc
         with:
           path: ~/cosmo
-          key: cosmocc-${{ runner.os }}-20260104
+          key: cosmocc-${{ runner.os }}-4.0.2
       - name: Install cosmocc
         if: steps.cache-cosmocc.outputs.cache-hit != 'true'
         run: |
           mkdir -p ~/cosmo && cd ~/cosmo
-          wget https://cosmo.zip/pub/cosmocc/cosmocc.zip
-          unzip cosmocc.zip
+          wget https://github.com/jart/cosmopolitan/releases/download/4.0.2/cosmocc-4.0.2.zip
+          unzip cosmocc-4.0.2.zip
       - name: Defines
         run: |
           COSMO_ROOT=~/cosmo rake defines MRUBY_CONFIG=cosmopolitan
