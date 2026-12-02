@@ -5865,7 +5865,8 @@ mrb_bint_divmod(mrb_state *mrb, mrb_value x, mrb_value y)
   return mrb_assoc_new(mrb, bint_norm(mrb, bint_new(ctx, &c)), bint_norm(mrb, bint_new(ctx, &d)));
 }
 
-mrb_int
+/* YKFIXME: outlined because yk x64 cannot yet compile `fpclass` for isinf(). */
+MRB_YK_OUTLINE mrb_int
 mrb_bint_cmp(mrb_state *mrb, mrb_value x, mrb_value y)
 {
 #ifndef MRB_NO_FLOAT

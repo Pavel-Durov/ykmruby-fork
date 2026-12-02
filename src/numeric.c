@@ -593,7 +593,8 @@ mrb_float_to_str(mrb_state *mrb, mrb_value flo, const char *fmt)
  *     3.25.to_s  #=> 3.25
  */
 
-mrb_value
+/* YKFIXME: outlined because yk x64 cannot yet compile `fpclass` for isinf(). */
+MRB_YK_OUTLINE mrb_value
 mrb_flo_to_s(mrb_state *mrb, mrb_value flt)
 {
   mrb_float f = mrb_float(flt);
@@ -694,7 +695,8 @@ flo_mul(mrb_state *mrb, mrb_value x)
   }
 }
 
-static void
+/* YKFIXME: outlined because yk x64 cannot yet compile `fpclass` for isinf(). */
+static MRB_YK_OUTLINE void
 flodivmod(mrb_state *mrb, double x, double y, mrb_float *divp, mrb_float *modp)
 {
   double div, mod;
@@ -915,7 +917,8 @@ flo_finite_p(mrb_state *mrb, mrb_value num)
  * It does not return a value (void function) but will raise an exception
  * if the number is not exact.
  */
-void
+/* YKFIXME: outlined because yk x64 cannot yet compile `fpclass` for isinf(). */
+MRB_YK_OUTLINE void
 mrb_check_num_exact(mrb_state *mrb, mrb_float num)
 {
   if (isinf(num)) {
