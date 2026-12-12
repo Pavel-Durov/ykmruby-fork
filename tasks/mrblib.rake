@@ -3,6 +3,7 @@ MRuby.each_target do
 
   src = "#{build_dir}/mrblib/mrblib.c"
   rbfiles = Dir["#{MRUBY_ROOT}/mrblib/*.rb"].sort!
+  rbfiles += Dir["#{MRUBY_ROOT}/mrblib/yk/*.rb"].sort! if cc.defines.include?('USE_YK')
 
   self.libmruby_objs << objfile(src.ext)
 
